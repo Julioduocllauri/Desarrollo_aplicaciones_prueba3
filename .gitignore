@@ -1,0 +1,11 @@
+# Ignore build outputs and IDE files
+build/
+app/build/
+.gradle/
+.idea/
+*.iml
+*.apk
+*.dex
+*.class
+*.log
+local.properties

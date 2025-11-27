@@ -40,6 +40,8 @@ import com.example.myapplication.ui.screens.RegistroScreen
 import com.example.myapplication.ui.screens.CarritoScreen
 import com.example.myapplication.ui.screens.HomeScreen
 import com.example.myapplication.ui.screens.SplashScreen
+import com.example.myapplication.ui.screens.AdminScreen
+import com.example.myapplication.viewmodel.AdminViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,67 +55,75 @@ class MainActivity : ComponentActivity() {
                     UsuarioViewModel(this@MainActivity)
                 }
                 val carritoViewModel: CarritoViewModel = viewModel()
+                val adminViewModel: AdminViewModel = viewModel()
 
                 val showSplash = remember { mutableStateOf(true) }
                 val selectedTab = remember { mutableStateOf(0) }
+                val usuarioActual = usuarioViewModel.usuarioActual.collectAsState().value
                 
                 if (showSplash.value) {
                     SplashScreen(onSplashComplete = { showSplash.value = false })
                 } else {
-                    val navigationItems = listOf(
-                        NavigationItem("Inicio", Icons.Filled.Home),
-                        NavigationItem("Productos", Icons.Filled.Store),
-                        NavigationItem("Perfil", Icons.Filled.Person),
-                        NavigationItem("Carrito", Icons.Filled.ShoppingCart)
-                    )
+                    // Si es admin, mostrar panel de admin
+                    if (usuarioActual != null && usuarioActual.correo == "admin@gmail.com") {
+                        AdminScreen(adminViewModel, usuarioViewModel)
+                    } else {
+                        // Mostrar interfaz normal
+                        val navigationItems = listOf(
+                            NavigationItem("Inicio", Icons.Filled.Home),
+                            NavigationItem("Productos", Icons.Filled.Store),
+                            NavigationItem("Perfil", Icons.Filled.Person),
+                            NavigationItem("Carrito", Icons.Filled.ShoppingCart)
+                        )
 
-                    Column(modifier = Modifier.fillMaxSize()) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .weight(1f)
-                        ) {
-                            when (selectedTab.value) {
-                                0 -> HomeScreen(onNavigateToProducts = { selectedTab.value = 1 })
-                                1 -> ProductosScreen(productoViewModel, carritoViewModel, onNavigateToCarrito = { 
-                                    selectedTab.value = 3
-                                })
-                                2 -> RegistroScreen(usuarioViewModel)
-                                3 -> CarritoScreen(carritoViewModel)
+                        Column(modifier = Modifier.fillMaxSize()) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .weight(1f)
+                            ) {
+                                when (selectedTab.value) {
+                                    0 -> HomeScreen(onNavigateToProducts = { selectedTab.value = 1 })
+                                    1 -> ProductosScreen(productoViewModel, carritoViewModel, onNavigateToCarrito = { 
+                                        selectedTab.value = 3
+                                    })
+                                    2 -> RegistroScreen(usuarioViewModel)
+                                    3 -> CarritoScreen(carritoViewModel)
+                                }
                             }
-                        }
 
-                        // Barra de navegación inferior
-                        val usuarioLogueado = usuarioViewModel.usuarioActual.collectAsState().value != null
-                        NavigationBar(
-                            modifier = Modifier.fillMaxWidth(),
-                            containerColor = Color(0xFFFFB347)
-                        ) {
-                            navigationItems.forEachIndexed { index, item ->
-                                NavigationBarItem(
-                                    icon = { 
-                                        val iconColor = if (index == 2 && usuarioLogueado) {
-                                            Color(0xFF1CB5B5)
-                                        } else if (selectedTab.value == index) {
-                                            Color(0xFF1CB5B5)
-                                        } else {
-                                            Color(0xFF333333)
-                                        }
-                                        Icon(item.icon, contentDescription = item.label, tint = iconColor)
-                                    },
-                                    label = { 
-                                        val labelColor = if (index == 2 && usuarioLogueado) {
-                                            Color(0xFF1CB5B5)
-                                        } else if (selectedTab.value == index) {
-                                            Color(0xFF1CB5B5)
-                                        } else {
-                                            Color(0xFF333333)
-                                        }
-                                        Text(item.label, color = labelColor)
-                                    },
-                                    selected = selectedTab.value == index,
-                                    onClick = { selectedTab.value = index }
-                                )
+                            // Barra de navegación inferior
+                            val usuarioLogueado = usuarioViewModel.usuarioActual.collectAsState().value != null
+                            NavigationBar(
+                                modifier = Modifier.fillMaxWidth(),
+                                containerColor = Color(0xFFFFB347)
+                            ) {
+                                navigationItems.forEachIndexed { index, item ->
+                                    NavigationBarItem(
+                                        icon = { 
+                                            val iconColor = if (index == 2 && usuarioLogueado) {
+                                                Color(0xFF1CB5B5)
+                                            } else if (selectedTab.value == index) {
+                                                Color(0xFF1CB5B5)
+                                            } else {
+                                                Color(0xFF333333)
+                                            }
+                                            Icon(item.icon, contentDescription = item.label, tint = iconColor)
+                                        },
+                                        label = { 
+                                            val labelColor = if (index == 2 && usuarioLogueado) {
+                                                Color(0xFF1CB5B5)
+                                            } else if (selectedTab.value == index) {
+                                                Color(0xFF1CB5B5)
+                                            } else {
+                                                Color(0xFF333333)
+                                            }
+                                            Text(item.label, color = labelColor)
+                                        },
+                                        selected = selectedTab.value == index,
+                                        onClick = { selectedTab.value = index }
+                                    )
+                                }
                             }
                         }
                     }

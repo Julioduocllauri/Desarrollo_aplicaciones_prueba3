@@ -40,6 +40,18 @@ class UsuarioLocalRepository(context: Context) {
 
     suspend fun login(correo: String, contrasena: String): Usuario? {
         return try {
+            // Validar admin hardcodeado
+            if (correo == "admin@gmail.com" && contrasena == "admin123") {
+                return Usuario(
+                    id = 0,
+                    nombre = "Admin",
+                    correo = "admin@gmail.com",
+                    password = "admin123",
+                    activo = true,
+                    fechaRegistro = java.sql.Date(System.currentTimeMillis())
+                )
+            }
+            
             val entity = usuarioDao.getUsuarioByCorreoAndContrasena(correo, contrasena)
             if (entity != null) {
                 Usuario(
