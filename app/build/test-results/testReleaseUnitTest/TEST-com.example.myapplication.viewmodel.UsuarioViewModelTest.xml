@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Tests para Usuario Model" tests="6" skipped="0" failures="0" errors="0" timestamp="2025-11-23T09:50:14.004Z" hostname="DESKTOP-R2OA0UQ" time="0.011">
+  <properties/>
+  <testcase name="Crear usuario con datos válidos" classname="com.example.myapplication.viewmodel.UsuarioViewModelTest" time="0.003"/>
+  <testcase name="Usuario sin ID tiene valor null" classname="com.example.myapplication.viewmodel.UsuarioViewModelTest" time="0.001"/>
+  <testcase name="Usuario con correo válido" classname="com.example.myapplication.viewmodel.UsuarioViewModelTest" time="0.001"/>
+  <testcase name="Usuario inactivo" classname="com.example.myapplication.viewmodel.UsuarioViewModelTest" time="0.001"/>
+  <testcase name="Usuario con password segura" classname="com.example.myapplication.viewmodel.UsuarioViewModelTest" time="0.0"/>
+  <testcase name="Usuario con nombre completo" classname="com.example.myapplication.viewmodel.UsuarioViewModelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

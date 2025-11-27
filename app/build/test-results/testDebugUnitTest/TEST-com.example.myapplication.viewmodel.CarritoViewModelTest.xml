@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Tests para CarritoItem Model" tests="7" skipped="0" failures="0" errors="0" timestamp="2025-11-23T09:53:40.933Z" hostname="DESKTOP-R2OA0UQ" time="0.078">
+  <properties/>
+  <testcase name="Item sin ID (nuevo)" classname="com.example.myapplication.viewmodel.CarritoViewModelTest" time="0.041"/>
+  <testcase name="Múltiples items en lista" classname="com.example.myapplication.viewmodel.CarritoViewModelTest" time="0.013"/>
+  <testcase name="Item con cantidad múltiple" classname="com.example.myapplication.viewmodel.CarritoViewModelTest" time="0.002"/>
+  <testcase name="Calcular subtotal de un item" classname="com.example.myapplication.viewmodel.CarritoViewModelTest" time="0.002"/>
+  <testcase name="Item con precio unitario diferente al original" classname="com.example.myapplication.viewmodel.CarritoViewModelTest" time="0.001"/>
+  <testcase name="Crear item de carrito válido" classname="com.example.myapplication.viewmodel.CarritoViewModelTest" time="0.002"/>
+  <testcase name="Item con cantidad cero" classname="com.example.myapplication.viewmodel.CarritoViewModelTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

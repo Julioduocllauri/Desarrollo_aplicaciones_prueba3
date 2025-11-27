@@ -1,0 +1,130 @@
+[
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-hdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-xxxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_falabella.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/falabella.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_tv.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/tv.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_ipad.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/ipad.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-xxxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-xxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-hdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/xml_data_extraction_rules.xml.flat",
+        "source": "com.example.myapplication.app-main-53:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_reloj.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/reloj.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_logo.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/logo.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_air_jordan.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/air_jordan.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_iphone.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/iphone.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-xxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_laptop.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/laptop.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-xhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_audifonos.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/audifonos.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_xbox.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/xbox.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/mipmap-mdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/xml_network_security_config.xml.flat",
+        "source": "com.example.myapplication.app-main-53:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_logo_paris.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/logo_paris.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_iphone14.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/iphone14.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_ps5.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/ps5.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/xml_backup_rules.xml.flat",
+        "source": "com.example.myapplication.app-main-53:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_mercado_libre_1.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/mercado_libre_1.webp"
+    },
+    {
+        "merged": "com.example.myapplication.app-release-52:/drawable_casa_juegos.webp.flat",
+        "source": "com.example.myapplication.app-main-53:/drawable/casa_juegos.webp"
+    }
+]
