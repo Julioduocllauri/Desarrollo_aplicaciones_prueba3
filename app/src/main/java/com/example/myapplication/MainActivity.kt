@@ -42,6 +42,8 @@ import com.example.myapplication.ui.screens.HomeScreen
 import com.example.myapplication.ui.screens.SplashScreen
 import com.example.myapplication.ui.screens.AdminScreen
 import com.example.myapplication.viewmodel.AdminViewModel
+import com.example.myapplication.viewmodel.HistorialCompraViewModel
+import com.example.myapplication.ui.screens.HistorialComprasScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,6 +58,9 @@ class MainActivity : ComponentActivity() {
                 }
                 val carritoViewModel: CarritoViewModel = viewModel()
                 val adminViewModel: AdminViewModel = viewModel()
+                val historialCompraViewModel: HistorialCompraViewModel = viewModel {
+                    HistorialCompraViewModel(this@MainActivity)
+                }
 
                 val showSplash = remember { mutableStateOf(true) }
                 val selectedTab = remember { mutableStateOf(0) }
@@ -72,6 +77,7 @@ class MainActivity : ComponentActivity() {
                         val navigationItems = listOf(
                             NavigationItem("Inicio", Icons.Filled.Home),
                             NavigationItem("Productos", Icons.Filled.Store),
+                            NavigationItem("Historial", Icons.Filled.ShoppingCart),
                             NavigationItem("Perfil", Icons.Filled.Person),
                             NavigationItem("Carrito", Icons.Filled.ShoppingCart)
                         )
@@ -85,10 +91,11 @@ class MainActivity : ComponentActivity() {
                                 when (selectedTab.value) {
                                     0 -> HomeScreen(onNavigateToProducts = { selectedTab.value = 1 })
                                     1 -> ProductosScreen(productoViewModel, carritoViewModel, onNavigateToCarrito = { 
-                                        selectedTab.value = 3
+                                        selectedTab.value = 4
                                     })
-                                    2 -> RegistroScreen(usuarioViewModel)
-                                    3 -> CarritoScreen(carritoViewModel)
+                                    2 -> HistorialComprasScreen(historialCompraViewModel, usuarioViewModel)
+                                    3 -> RegistroScreen(usuarioViewModel)
+                                    4 -> CarritoScreen(carritoViewModel, usuarioViewModel, historialCompraViewModel)
                                 }
                             }
 
@@ -101,7 +108,7 @@ class MainActivity : ComponentActivity() {
                                 navigationItems.forEachIndexed { index, item ->
                                     NavigationBarItem(
                                         icon = { 
-                                            val iconColor = if (index == 2 && usuarioLogueado) {
+                                            val iconColor = if (index == 3 && usuarioLogueado) {
                                                 Color(0xFF1CB5B5)
                                             } else if (selectedTab.value == index) {
                                                 Color(0xFF1CB5B5)
@@ -111,7 +118,7 @@ class MainActivity : ComponentActivity() {
                                             Icon(item.icon, contentDescription = item.label, tint = iconColor)
                                         },
                                         label = { 
-                                            val labelColor = if (index == 2 && usuarioLogueado) {
+                                            val labelColor = if (index == 3 && usuarioLogueado) {
                                                 Color(0xFF1CB5B5)
                                             } else if (selectedTab.value == index) {
                                                 Color(0xFF1CB5B5)

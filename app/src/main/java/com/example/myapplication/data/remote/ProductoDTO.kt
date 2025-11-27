@@ -12,5 +12,14 @@ data class ProductoDTO(
     @SerializedName("precio")
     val precio: Double = 0.0,
     @SerializedName("stock")
-    val stock: Int = 0
+    val stock: Int = 0,
+    @SerializedName("activo")
+    val activo: Boolean = true,
+    @SerializedName("destacado")
+    val destacado: Boolean = false,
+    @SerializedName("urlImagen")
+    val urlImagen: String? = null,
+    @SerializedName("categoria")
+    val categoria: String? = null
 )
+

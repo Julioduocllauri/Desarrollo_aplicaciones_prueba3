@@ -79,11 +79,17 @@ fun AdminScreen(viewModel: AdminViewModel, usuarioViewModel: UsuarioViewModel? =
                 onClick = { selectedTab.value = 1 },
                 text = { Text("Agregar Producto") }
             )
+            Tab(
+                selected = selectedTab.value == 2,
+                onClick = { selectedTab.value = 2 },
+                text = { Text("Usuarios") }
+            )
         }
         
         when (selectedTab.value) {
             0 -> GestionarStockTab(viewModel)
-            1 -> AgregarProductoTab(viewModel)
+            1 -> AgregarProductoTab(viewModel, usuarioViewModel)
+            2 -> GestionarUsuariosTab(usuarioViewModel)
         }
     }
 }
@@ -137,15 +143,19 @@ fun GestionarStockTab(viewModel: AdminViewModel) {
 }
 
 @Composable
-fun AgregarProductoTab(viewModel: AdminViewModel) {
+fun AgregarProductoTab(viewModel: AdminViewModel, usuarioViewModel: UsuarioViewModel? = null) {
     val nombre = remember { mutableStateOf("") }
     val descripcion = remember { mutableStateOf("") }
-    val url = remember { mutableStateOf("") }
+    val urlImagen = remember { mutableStateOf("") }
+    val urlMercado = remember { mutableStateOf("") }
     val precio = remember { mutableStateOf("") }
     val stock = remember { mutableStateOf("") }
+    val categoria = remember { mutableStateOf("") }
     val isLoading = viewModel.isLoading.collectAsState().value
     val error = viewModel.error.collectAsState().value
-    
+    val localError = remember { mutableStateOf<String?>(null) }
+    val usuario = usuarioViewModel?.usuarioActual?.collectAsState()?.value
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -153,7 +163,7 @@ fun AgregarProductoTab(viewModel: AdminViewModel) {
     ) {
         Text("Agregar Nuevo Producto", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(16.dp))
-        
+
         OutlinedTextField(
             value = nombre.value,
             onValueChange = { nombre.value = it },
@@ -162,7 +172,7 @@ fun AgregarProductoTab(viewModel: AdminViewModel) {
             singleLine = true
         )
         Spacer(modifier = Modifier.height(8.dp))
-        
+
         OutlinedTextField(
             value = descripcion.value,
             onValueChange = { descripcion.value = it },
@@ -171,16 +181,34 @@ fun AgregarProductoTab(viewModel: AdminViewModel) {
             maxLines = 3
         )
         Spacer(modifier = Modifier.height(8.dp))
-        
+
         OutlinedTextField(
-            value = url.value,
-            onValueChange = { url.value = it },
+            value = urlImagen.value,
+            onValueChange = { urlImagen.value = it },
             label = { Text("URL de Imagen") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true
         )
         Spacer(modifier = Modifier.height(8.dp))
-        
+
+        OutlinedTextField(
+            value = urlMercado.value,
+            onValueChange = { urlMercado.value = it },
+            label = { Text("Link Mercado") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+
+        OutlinedTextField(
+            value = categoria.value,
+            onValueChange = { categoria.value = it },
+            label = { Text("Categoría") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+
         OutlinedTextField(
             value = precio.value,
             onValueChange = { precio.value = it },
@@ -189,7 +217,7 @@ fun AgregarProductoTab(viewModel: AdminViewModel) {
             singleLine = true
         )
         Spacer(modifier = Modifier.height(8.dp))
-        
+
         OutlinedTextField(
             value = stock.value,
             onValueChange = { stock.value = it },
@@ -198,29 +226,55 @@ fun AgregarProductoTab(viewModel: AdminViewModel) {
             singleLine = true
         )
         Spacer(modifier = Modifier.height(16.dp))
-        
+
         if (error != null) {
             Text("Error: $error", color = Color.Red, fontSize = 12.sp)
             Spacer(modifier = Modifier.height(8.dp))
         }
-        
+        if (localError.value != null) {
+            Text("Error: ${localError.value}", color = Color.Red, fontSize = 12.sp)
+            Spacer(modifier = Modifier.height(8.dp))
+        }
+
         Button(
             onClick = {
-                if (nombre.value.isNotEmpty() && stock.value.toIntOrNull() != null && precio.value.toDoubleOrNull() != null) {
-                    viewModel.agregarProducto(
-                        nombre = nombre.value,
-                        descripcion = descripcion.value,
-                        url = url.value,
-                        precio = precio.value.toDouble(),
-                        stock = stock.value.toInt()
-                    )
-                    // Limpiar campos
-                    nombre.value = ""
-                    descripcion.value = ""
-                    url.value = ""
-                    precio.value = ""
-                    stock.value = ""
+                localError.value = null
+                if (usuario == null) {
+                    localError.value = "Debes iniciar sesión para agregar productos."
+                    return@Button
                 }
+                val nombreVal = nombre.value.trim()
+                val precioVal = precio.value.toDoubleOrNull()
+                val stockVal = stock.value.toIntOrNull()
+                if (nombreVal.isEmpty()) {
+                    localError.value = "El nombre es obligatorio."
+                    return@Button
+                }
+                if (precioVal == null || precioVal <= 0.0) {
+                    localError.value = "El precio debe ser un número positivo."
+                    return@Button
+                }
+                if (stockVal == null || stockVal < 0) {
+                    localError.value = "El stock debe ser un número entero mayor o igual a 0."
+                    return@Button
+                }
+                viewModel.agregarProducto(
+                    nombre = nombreVal,
+                    descripcion = descripcion.value.trim(),
+                    urlImagen = urlImagen.value.trim().ifEmpty { null },
+                    urlMercado = urlMercado.value.trim().ifEmpty { null },
+                    precio = precioVal,
+                    categoria = categoria.value.trim().ifEmpty { null },
+                    stock = stockVal
+                )
+                // Limpiar campos
+                nombre.value = ""
+                descripcion.value = ""
+                urlImagen.value = ""
+                urlMercado.value = ""
+                precio.value = ""
+                categoria.value = ""
+                stock.value = ""
             },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1CB5B5)),
@@ -308,6 +362,39 @@ fun EditStockDialog(
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1CB5B5))
                     ) {
                         Text("Confirmar", color = Color.White)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun GestionarUsuariosTab(usuarioViewModel: UsuarioViewModel? = null) {
+    Box(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+        if (usuarioViewModel == null) {
+            Text("Error: UsuarioViewModel no disponible", modifier = Modifier.align(Alignment.Center), color = Color.Red)
+        } else {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Text("Gestión de Usuarios", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    "Aquí se pueden administrar los usuarios registrados en el sistema.",
+                    fontSize = 14.sp,
+                    color = Color.Gray
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5F5))
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text("Opciones disponibles:", fontWeight = FontWeight.Bold)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text("• Ver lista de usuarios")
+                        Text("• Editar información de usuarios")
+                        Text("• Desactivar o eliminar usuarios")
+                        Text("• Ver historial de compras de usuarios")
                     }
                 }
             }

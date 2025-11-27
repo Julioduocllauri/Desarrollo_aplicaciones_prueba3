@@ -31,15 +31,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.myapplication.viewmodel.CarritoViewModel
+import com.example.myapplication.viewmodel.UsuarioViewModel
+import com.example.myapplication.viewmodel.HistorialCompraViewModel
 import com.example.myapplication.data.model.CarritoItem
 import coil.compose.AsyncImage
 
 @Composable
-fun CarritoScreen(viewModel: CarritoViewModel) {
+fun CarritoScreen(viewModel: CarritoViewModel, usuarioViewModel: UsuarioViewModel, historialViewModel: HistorialCompraViewModel? = null) {
     val items = viewModel.items.collectAsState().value
     val total = viewModel.total.collectAsState().value
     val isLoading = viewModel.isLoading.collectAsState().value
     val error = viewModel.error.collectAsState().value
+    val usuario = usuarioViewModel.usuarioActual.collectAsState().value
 
     Box(modifier = Modifier.fillMaxSize().background(Color.White)) {
         when {
@@ -85,16 +88,30 @@ fun CarritoScreen(viewModel: CarritoViewModel) {
                                     color = Color(0xFFFF6B35),
                                     modifier = Modifier.padding(bottom = 16.dp)
                                 )
-                                Button(
-                                    onClick = { viewModel.limpiar() },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(top = 8.dp),
-                                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                                        containerColor = Color(0xFF1CB5B5)
-                                    )
-                                ) {
-                                    Text("Comprar Ahora", color = Color.White, fontWeight = FontWeight.Bold)
+                                if (usuario == null) {
+                                    Text("Debes iniciar sesión para comprar.", color = Color.Red, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                                } else {
+                                    Button(
+                                        onClick = { 
+                                            // Guardar compra en historial
+                                            if (usuario != null && items.isNotEmpty()) {
+                                                historialViewModel?.agregarCompra(
+                                                    usuarioId = usuario.id ?: 0,
+                                                    items = items,
+                                                    total = total
+                                                )
+                                            }
+                                            viewModel.limpiar()
+                                        },
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(top = 8.dp),
+                                        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                                            containerColor = Color(0xFF1CB5B5)
+                                        )
+                                    ) {
+                                        Text("Comprar Ahora", color = Color.White, fontWeight = FontWeight.Bold)
+                                    }
                                 }
                             }
                         }
